@@ -9,4 +9,3 @@ Esta wiki é dedicada a práticas de Clean Code, onde discutiremos princípios e
 - [Padrões de Escrita](https://github.com/Shavrau/Bootcamp24_CleanCode/wiki/Padr%C3%B5es-de-escrita)
 - [Variáveis](https://github.com/Shavrau/Bootcamp24_CleanCode/wiki/Vari%C3%A1veis)
 
-Sinta-se à vontade para explorar os links acima e contribuir com seu conhecimento!
