@@ -77,34 +77,10 @@ function fetchUserData(userId) {
 }
 ```
 
----
-
-## 4. Número de Parâmetros
-
-**Descrição:**  
-Métodos devem ter um número reduzido de parâmetros para facilitar a leitura e compreensão. Idealmente, um método deve aceitar entre 0 e 3 parâmetros. Se forem necessários mais parâmetros, considere usar um objeto.
-
-**Exemplo de Código:**
-
-**Errado:**
-```javascript
-function createUser(name, age, address, email) {
-    // lógica para criar usuário
-}
-```
-**Certo:**
-```javascript
-function createUser(user) {
-    // lógica para criar usuário
-}
-
-// Chamada
-createUser({ name: 'John', age: 30, address: '123 Main St', email: 'john@example.com' });
-```
 
 ---
 
-## 5. SRP (Single Responsibility Principle)
+## 4. SRP (Single Responsibility Principle)
 
 **Descrição:**  
 Cada método deve ter uma única responsabilidade e fazer apenas uma coisa. Isso facilita a manutenção e a reutilização do código.
