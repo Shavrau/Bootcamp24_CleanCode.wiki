@@ -1,21 +1,23 @@
 # Injeção de Dependências
 
-## Acoplamento
-A injeção de dependência reduz o acoplamento entre classes, o que significa que as classes não precisam instanciar suas dependências diretamente. Isso aumenta a modularidade e a flexibilidade do código. Quando uma classe depende de abstrações, como interfaces, em vez de implementações concretas, ela pode ser reutilizada e testada de maneira independente. O acoplamento reduzido facilita a manutenção e a evolução do sistema, permitindo que as implementações de dependências sejam alteradas sem afetar o restante do código.
+---
 
-**Exemplo:**
+## 1. Redução de Acoplamento
 
+**Descrição:**  
+Em Clean Code, a redução de acoplamento é essencial para que as classes sejam independentes e facilmente reutilizáveis. A injeção de dependência é uma técnica que ajuda a atingir esse objetivo. Ao injetar dependências em vez de instanciá-las diretamente dentro das classes, o código fica mais modular e flexível. Isso permite a substituição de implementações concretas por interfaces ou mocks sem a necessidade de alterar o código principal.
+
+**Exemplo de Código:**
+
+**Errado:**
 ```csharp
-# Antes da Injeção de Dependência
 public class UserService {
-    private MySQLUserRepository userRepository;
-
-    public UserService() {
-        this.userRepository = new MySQLUserRepository();
-    }
+    private MySQLUserRepository userRepository = new MySQLUserRepository();
 }
+```
 
-# Após a Injeção de Dependência
+**Certo:**
+```csharp
 public class UserService {
     private IUserRepository userRepository;
 
@@ -24,46 +26,76 @@ public class UserService {
     }
 }
 ```
-## Ciclo de Vida
-O gerenciamento do ciclo de vida das dependências é uma parte crucial da injeção de dependência. Dependências podem ter diferentes ciclos de vida, como singleton, transient ou scoped, dependendo das necessidades da aplicação. Um container de injeção gerencia a criação e a destruição das instâncias, garantindo que os objetos sejam criados e reutilizados conforme necessário. Isso ajuda a controlar o uso de recursos e a garantir que as instâncias estejam sempre em um estado válido.
 
-**Exemplo:**
+---
 
+## 2. Controle de Ciclo de Vida
+
+**Descrição:**  
+Em Clean Code, o uso eficiente de recursos e a manutenção de estados previsíveis são fundamentais. A injeção de dependência permite que o ciclo de vida dos objetos seja controlado por um container de injeção. Isso melhora o gerenciamento de memória e garante que as dependências sejam criadas e destruídas de forma adequada, conforme necessário, sem responsabilidade direta da classe consumidora.
+
+**Exemplo de Código:**
+
+**Errado:**
 ```csharp
-// Exemplo de configuração de ciclo de vida em um container de injeção
-services.AddSingleton<IUserRepository, MySQLUserRepository>();
-services.AddTransient<IEmailService, EmailService>();
-services.AddScoped<IOrderService, OrderService>();
+public class UserService {
+    private UserRepository userRepository = new UserRepository();
+
+    public void DoSomething() {
+        // instâncias criadas repetidamente
+        EmailService emailService = new EmailService();
+    }
+}
 ```
 
-## Facilita Testes Unitários
-A injeção de dependência facilita a criação de testes unitários, pois permite que as dependências reais sejam substituídas por mocks ou stubs. Isso promove o desenvolvimento orientado a testes (TDD) e ajuda a criar testes unitários confiáveis e independentes. Ao injetar dependências, os desenvolvedores podem simular diferentes comportamentos das classes dependentes, tornando os testes mais flexíveis e controláveis.
-
-**Exemplo:**
-
+**Certo:**
 ```csharp
-public class UserServiceTests
-{
-    private readonly Mock<IUserRepository> _userRepositoryMock;
-    private readonly UserService _userService;
+public class UserService {
+    private readonly IUserRepository userRepository;
+    private readonly IEmailService emailService;
 
-    public UserServiceTests()
-    {
-        _userRepositoryMock = new Mock<IUserRepository>();
-        _userService = new UserService(_userRepositoryMock.Object);
+    public UserService(IUserRepository userRepository, IEmailService emailService) {
+        this.userRepository = userRepository;
+        this.emailService = emailService;
+    }
+}
+```
+
+---
+
+## 3. Facilita Testes Unitários (Testabilidade)
+
+**Descrição:**  
+Um dos pilares do Clean Code é a testabilidade do código. A injeção de dependência facilita a criação de testes unitários, pois permite que as dependências sejam facilmente substituídas por mocks ou stubs. Isso possibilita a criação de testes confiáveis e independentes, promovendo o TDD (Test Driven Development) e ajudando a garantir que cada unidade de código funcione corretamente em isolamento.
+
+**Exemplo de Código:**
+
+**Errado:**
+```csharp
+public class UserService {
+    private UserRepository userRepository = new UserRepository();
+
+    public void CreateUser(User user) {
+        userRepository.Add(user);
+    }
+}
+```
+
+**Certo:**
+```csharp
+public class UserServiceTests {
+    private Mock<IUserRepository> userRepositoryMock = new Mock<IUserRepository>();
+    private UserService userService;
+
+    public UserServiceTests() {
+        userService = new UserService(userRepositoryMock.Object);
     }
 
     [Fact]
-    public void Test_CreateUser_ShouldCallRepository()
-    {
-        // Arrange
-        var user = new User { Name = "Test User" };
-        
-        // Act
-        _userService.CreateUser(user);
-
-        // Assert
-        _userRepositoryMock.Verify(repo => repo.Add(user), Times.Once);
+    public void CreateUser_ShouldCallAdd() {
+        var user = new User();
+        userService.CreateUser(user);
+        userRepositoryMock.Verify(repo => repo.Add(user), Times.Once);
     }
 }
-
+```
