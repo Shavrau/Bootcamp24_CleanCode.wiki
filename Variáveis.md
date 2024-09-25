@@ -113,7 +113,3 @@ let taxRate = 0.10;
 ```javascript
 const taxRate = 0.10;
 ```
-
----
-
-Esses tópicos ajudarão a enriquecer ainda mais a seção de **Padrões de Variáveis** no seu wiki!
