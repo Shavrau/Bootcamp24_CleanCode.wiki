@@ -57,26 +57,63 @@ const discount = price * DISCOUNT_RATE;
 
 ---
 
-## 4. Variáveis Localizadas
+## 4. Variáveis Não Utilizadas
 
 **Descrição:**  
-Limite o escopo das variáveis ao mínimo necessário. Use variáveis locais sempre que possível em vez de variáveis globais. Isso evita conflitos de nomes e torna o código mais modular e fácil de entender.
+Evite declarar variáveis que não são usadas no código. Variáveis não utilizadas poluem o código e podem gerar confusão durante a leitura e manutenção. Sempre revise e remova variáveis desnecessárias.
 
 **Exemplo de Código:**
 
 **Errado:**
 ```javascript
-let total;
-
-function calculateTotal(price) {
-    total = price + (price * 0.10);
-}
+const taxRate = 0.10;
+const discount = 0.05;
+const total = calculateTotal(items);
 ```
+
 **Certo:**
 ```javascript
-function calculateTotal(price) {
-    const taxRate = 0.10;
-    const total = price + (price * taxRate);
-    return total;
-}
+const total = calculateTotal(items);
 ```
+
+---
+
+## 5. Nomes Longos ou Verbosos
+
+**Descrição:**  
+Evite nomes de variáveis excessivamente longos ou verbosos. Embora nomes descritivos sejam importantes, nomes muito longos podem prejudicar a legibilidade. Encontre um equilíbrio entre clareza e concisão.
+
+**Exemplo de Código:**
+
+**Errado:**
+```javascript
+const totalAmountOfItemsInTheShoppingCart = 10;
+```
+
+**Certo:**
+```javascript
+const cartItemCount = 10;
+```
+
+---
+
+## 6. Uso Adequado de Tipos de Variáveis
+
+**Descrição:**  
+Escolha o tipo de variável mais adequado ao contexto. Por exemplo, use `const` para variáveis cujo valor não mudará e `let` para variáveis cujo valor pode ser reatribuído. Isso torna as intenções claras para quem lê o código.
+
+**Exemplo de Código:**
+
+**Errado:**
+```javascript
+let taxRate = 0.10;
+```
+
+**Certo:**
+```javascript
+const taxRate = 0.10;
+```
+
+---
+
+Esses tópicos ajudarão a enriquecer ainda mais a seção de **Padrões de Variáveis** no seu wiki!
