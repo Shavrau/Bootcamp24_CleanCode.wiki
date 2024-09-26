@@ -63,34 +63,7 @@ function processOrder(order) {
 
 ---
 
-## 4. Código Morto
-
-**Descrição:**  
-Código morto, ou seja, código que não é mais utilizado, deve ser removido. Manter código desnecessário no projeto pode gerar confusão e dificultar a manutenção futura. A remoção do código morto simplifica a base de código e previne potenciais erros.
-
-**Exemplo de Código:**
-
-**Errado:**
-```javascript
-function calculateDiscount() {
-    // função de desconto não usada
-}
-
-function applyDiscount(price) {
-    return price * 0.9;
-}
-```
-
-**Certo:**
-```javascript
-function applyDiscount(price) {
-    return price * 0.9;
-}
-```
-
----
-
-## 5. Formatação Consistente
+## 4. Formatação Consistente
 
 **Descrição:**  
 Manter uma formatação consistente em todo o projeto é fundamental para a legibilidade. Isso inclui o uso de indentação adequada, espaçamentos, quebras de linha e alinhamento de código. Ferramentas de formatação automática como Prettier podem ajudar a garantir a consistência.
@@ -111,7 +84,7 @@ function applyDiscount(price) {
 
 ---
 
-## 6. Linhas de Código Curta
+## 5. Linhas de Código Curta
 
 **Descrição:**  
 Linhas de código devem ser mantidas curtas. Linhas muito longas são difíceis de ler e podem ocultar lógica importante. Um bom limite é cerca de 80-100 caracteres por linha, de forma que o código caiba confortavelmente em uma tela sem rolagem horizontal.
