@@ -7,27 +7,32 @@ O princípio DRY enfatiza a importância de evitar duplicação de código. Cada
 
 **Exemplo de Código:**
 
-**Errado:**
-```javascript
-function calculateDiscount(price) {
-    return price * 0.10;
-}
 
-function calculateTotal(price) {
-    return price - calculateDiscount(price);
-}
-```
-**Certo:**
+#### Exemplo Errado:
+
 ```javascript
-function calculateDiscount(price) {
-    return price * 0.10;
-}
+let price = 100;
+let tax = price * 0.2;
+let total = price + price * 0.2;
+```
+
+Aqui, o cálculo do imposto (`price * 0.2`) está sendo repetido duas vezes, o que pode causar inconsistência e dificuldade de manutenção caso o valor da taxa mude.
+
+#### Exemplo Certo:
+
+```javascript
+let price = 100;
+let taxRate = 0.2;
+let tax = price * taxRate;
+let total = price + tax;
+```
+
+Neste exemplo, criamos a variável `taxRate` para armazenar a taxa de imposto e reutilizamos essa variável no cálculo. Isso evita a repetição e torna o código mais claro e fácil de manter. Se a taxa mudar, você só precisa alterá-la em um lugar.
 
 function calculateTotal(price) {
     const discount = calculateDiscount(price);
     return price - discount;
 }
-```
 
 ---
 
@@ -56,23 +61,29 @@ const newValue = increment(10);
 ```
 
 ---
+## 3. Evitar Código Morto
+**Descrição**:  
+Métodos não devem conter código que nunca é utilizado ou executado. O "código morto" polui a base de código, dificulta a manutenção e pode causar confusão. Remover código desnecessário ajuda a manter a clareza e eficiência do sistema.
 
-## 3. Nomes Claros
+**Exemplo de Código**:
 
-**Descrição:**  
-Nomes de métodos devem ser descritivos e claros, permitindo que outros desenvolvedores compreendam rapidamente a funcionalidade sem precisar analisar a implementação.
-
-**Exemplo de Código:**
-
-**Errado:**
+**Errado**:
 ```javascript
-function doStuff(data) {
-    // lógica aqui
+function calculateTotal(price) {
+    let tax = price * 0.1;
+    let discount = 0; // Variável nunca utilizada
+    return price + tax;
 }
 ```
-**Certo:**
+
+Neste exemplo, a variável `discount` é declarada mas nunca utilizada, representando código morto.
+
+**Certo**:
 ```javascript
-function fetchUserData(userId) {
-    // lógica para buscar dados do usuário
+function calculateTotal(price) {
+    let tax = price * 0.1;
+    return price + tax;
 }
 ```
+
+No exemplo correto, a variável `discount` foi removida, resultando em um código mais limpo e fácil de entender.
