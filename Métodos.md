@@ -76,31 +76,3 @@ function fetchUserData(userId) {
     // lógica para buscar dados do usuário
 }
 ```
-
-
----
-
-## 4. SRP (Single Responsibility Principle)
-
-**Descrição:**  
-Cada método deve ter uma única responsabilidade e fazer apenas uma coisa. Isso facilita a manutenção e a reutilização do código.
-
-**Exemplo de Código:**
-
-**Errado:**
-```javascript
-function processOrder(order) {
-    // lógica para processar o pedido
-    sendConfirmationEmail(order);
-}
-```
-**Certo:**
-```javascript
-function processOrder(order) {
-    // lógica para processar o pedido
-}
-
-function sendConfirmationEmail(order) {
-    // lógica para enviar e-mail de confirmação
-}
-```
