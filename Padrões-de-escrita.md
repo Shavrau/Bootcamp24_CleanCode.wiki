@@ -1,5 +1,3 @@
-Aqui está a seção de **Padrões de Escrita** com os exemplos em C#:
-
 # Padrões de Escrita
 
 ## 1. Comentários
