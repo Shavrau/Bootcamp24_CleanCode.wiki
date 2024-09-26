@@ -8,12 +8,13 @@ Evite o uso de abreviações não convencionais em nomes de variáveis. Abrevia�
 **Exemplo de Código:**
 
 **Errado:**
-```javascript
-const amt = 100;
+```csharp
+decimal amt = 100;
 ```
+
 **Certo:**
-```javascript
-const amount = 100;
+```csharp
+decimal amount = 100;
 ```
 
 ---
@@ -21,19 +22,20 @@ const amount = 100;
 ## 2. Consistência
 
 **Descrição:**  
-Mantenha a consistência nos nomes das variáveis ao longo do código. Escolha uma convenção de nomenclatura (como camelCase ou snake_case) e mantenha-a em todas as partes do projeto. Isso ajuda a manter o código legível e compreensível.
+Mantenha a consistência nos nomes das variáveis ao longo do código. Escolha uma convenção de nomenclatura (como camelCase ou PascalCase) e mantenha-a em todas as partes do projeto. Isso ajuda a manter o código legível e compreensível.
 
 **Exemplo de Código:**
 
 **Errado:**
-```javascript
-const userName = 'Alice';
-const user_age = 30;
+```csharp
+string userName = "Alice";
+int user_age = 30;
 ```
+
 **Certo:**
-```javascript
-const userName = 'Alice';
-const userAge = 30;
+```csharp
+string userName = "Alice";
+int userAge = 30;
 ```
 
 ---
@@ -46,13 +48,14 @@ Evite o uso de números mágicos (números que aparecem no código sem contexto)
 **Exemplo de Código:**
 
 **Errado:**
-```javascript
-const discount = price * 0.10; // 0.10 é um número mágico
+```csharp
+decimal discount = price * 0.10m; // 0.10 é um número mágico
 ```
+
 **Certo:**
-```javascript
-const DISCOUNT_RATE = 0.10;
-const discount = price * DISCOUNT_RATE;
+```csharp
+const decimal DISCOUNT_RATE = 0.10m;
+decimal discount = price * DISCOUNT_RATE;
 ```
 
 ---
@@ -65,15 +68,15 @@ Evite declarar variáveis que não são usadas no código. Variáveis não utili
 **Exemplo de Código:**
 
 **Errado:**
-```javascript
-const taxRate = 0.10;
-const discount = 0.05;
-const total = calculateTotal(items);
+```csharp
+decimal taxRate = 0.10m;
+decimal discount = 0.05m;
+decimal total = CalculateTotal(items);
 ```
 
 **Certo:**
-```javascript
-const total = calculateTotal(items);
+```csharp
+decimal total = CalculateTotal(items);
 ```
 
 ---
@@ -86,13 +89,13 @@ Evite nomes de variáveis excessivamente longos ou verbosos. Embora nomes descri
 **Exemplo de Código:**
 
 **Errado:**
-```javascript
-const totalAmountOfItemsInTheShoppingCart = 10;
+```csharp
+int totalAmountOfItemsInTheShoppingCart = 10;
 ```
 
 **Certo:**
-```javascript
-const cartItemCount = 10;
+```csharp
+int cartItemCount = 10;
 ```
 
 ---
@@ -100,16 +103,20 @@ const cartItemCount = 10;
 ## 6. Uso Adequado de Tipos de Variáveis
 
 **Descrição:**  
-Escolha o tipo de variável mais adequado ao contexto. Por exemplo, use `const` para variáveis cujo valor não mudará e `let` para variáveis cujo valor pode ser reatribuído. Isso torna as intenções claras para quem lê o código.
+Escolha o tipo de variável mais adequado ao contexto. Por exemplo, use `const` para variáveis cujo valor não mudará e `var` ou `let` para variáveis cujo valor pode ser reatribuído. Isso torna as intenções claras para quem lê o código.
 
 **Exemplo de Código:**
 
 **Errado:**
-```javascript
-let taxRate = 0.10;
+```csharp
+decimal taxRate = 0.10m;
 ```
 
 **Certo:**
-```javascript
-const taxRate = 0.10;
+```csharp
+const decimal taxRate = 0.10m;
 ```
+
+---
+
+Esses padrões ajudam a garantir que as variáveis em C# sejam nomeadas e utilizadas de forma clara e consistente, facilitando a manutenção e a legibilidade do código.
